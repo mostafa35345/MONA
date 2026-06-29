@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>💘 Mona ~ Mostafa</title>
+
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial;
+  background: linear-gradient(-45deg,#ff9a9e,#fad0c4,#fbc2eb,#a18cd1);
+  background-size: 400% 400%;
+  animation: bg 10s ease infinite;
+  overflow-y: auto;
+  color: white;
+  padding: 40px 0;
+  box-sizing: border-box;
+  position: relative;
+}
+
+@keyframes bg{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* ===== LOGIN BOX ===== */
+.box{
+  background:rgba(255,255,255,0.15);
+  padding:25px;
+  border-radius:20px;
+  text-align:center;
+  width:280px;
+  backdrop-filter: blur(10px);
+  z-index: 2; /* لضمان ظهور الصندوق فوق القلوب */
+}
+
+input{
+  width:90%;
+  padding:10px;
+  border:none;
+  border-radius:10px;
+  margin-top:10px;
+  text-align: center;
+}
+
+button{
+  margin-top:15px;
+  padding:10px;
+  width:100%;
+  border:none;
+  border-radius:10px;
+  background:#ff4d7d;
+  color:white;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+/* ===== MAIN CARD ===== */
+.card{
+  display:none;
+  text-align:center;
+  width:85%;
+  max-width:500px;
+  background:rgba(255,255,255,0.12);
+  padding:25px;
+  border-radius:20px;
+  backdrop-filter: blur(10px);
+  margin: auto;
+  z-index: 2; /* لضمان ظهور الكارد فوق القلوب */
+}
+
+h1{
+  font-size:18px;
+  text-shadow:0 0 10px rgba(255,255,255,0.6);
+}
+
+/* counter */
+#counter{
+  font-size:22px;
+  margin:10px 0;
+}
+
+/* message */
+#msg{
+  display:none;
+  margin-top:15px;
+  text-align:right;
+  white-space:pre-line;
+  line-height:1.8;
+}
+
+/* ===== FLOATING HEARTS (القلوب العشوائية) ===== */
+.floating-heart {
+  position: fixed;
+  bottom: -50px;
+  color: rgba(255, 77, 125, 0.7);
+  font-size: 20px;
+  pointer-events: none;
+  animation: floatUp linear forwards;
+  z-index: 1;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-105vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="box" id="loginBox">
+  <h2>💘 Mona ~ Mostafa</h2>
+  <p>Enter Password</p>
+  <input type="password" id="pass">
+  <button onclick="check()">Enter</button>
+</div>
+
+<div class="card" id="mainCard">
+
+  <h1>💘 Mona ~ Mostafa 💘</h1>
+
+  <div id="counter"></div>
+
+  <button onclick="showMsg()">💌 Show Message</button>
+
+  <div id="msg"></div>
+
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* ===== PASSWORD ===== */
+function check(){
+  let pass = document.getElementById("pass").value;
+
+  if(pass === "14"){
+    document.getElementById("loginBox").style.display="none";
+    document.getElementById("mainCard").style.display="block";
+
+    startCounter();
+    playMusic();
+    setInterval(createHeart, 300); // يبدأ في إنتاج القلوب العشوائية كل 300 مللي ثانية
+  } else {
+    alert("Wrong Password");
+  }
+}
+
+/* ===== COUNTER ===== */
+function startCounter(){
+  let start = new Date("2026-03-17T03:00:00");
+
+  function update(){
+    let now = new Date();
+    let diff = now - start;
+
+    let sec = Math.floor(diff/1000);
+    let d = Math.floor(sec/(3600*24));
+    let h = Math.floor((sec%(3600*24))/3600);
+    let m = Math.floor((sec%3600)/60);
+    let s = sec%60;
+
+    document.getElementById("counter").innerHTML =
+      `❤ ${d} Days ${h}h ${m}m ${s}s ❤`;
+  }
+
+  update();
+  setInterval(update,1000);
+}
+
+/* ===== MESSAGE ===== */
+let text = `I Love you 🤲❤️👨‍❤️‍👨
+
+
+عايز أقولك إنك مش مجرد بنت بحبها. 
+إنتي الحياة اللي اتمنيتها من سنين. 
+إنتي الحلم اللي صحيت عليه ولقيتك قدامي. 
+إنتي الأمان اللي قلبي ارتاح فيه، والدفا اللي بحس بيه. 
+
+إنتي أجمل من كل الكلام اللي بيتقال، وأحن من كل حضن اتخيلته. 
+إنتي مش بس حبيبتي، إنتي دنيتي، إنتي أخت روحي. 
+إنتي ملاكي اللي ربنا بعتهولي.
+
+من يوم ما عرفتك وأنا مش زي زمان. 
+كل حاجة بقت ليها طعم، الحياة بقت من القلب، والدنيا بقت فيها أمل. 
+بقيت بصحى وأنا مبسوط عشان إنتي في حياتي. 
+بقيت بحب اليوم اللي بيعدي وإنتي فيه. 
+بقيت بضحك على حاجات بسيطة، لأن وجودك بيحييني.
+
+بقيت بدعي من قلبي إنك تفضلي معايا العمر كله. 
+إنتي اللي غيرتيني للأحسن، إنتي اللي خلتيني أعرف يعني إيه حب حقي. 
+إنتي النور اللي دخل قلبي ومافارقش.
+
+لما بشوفك بضحك من غير ما أحس. 
+لما بسمع صوتك يتهدني كل حاجة جوايا. 
+لما تبعتيلي مسدج قلبي بيرقص. 
+ولما تقوليله "وحشتني" بحس إني أسعد إنسان.
+
+إنتي كل حاجة حلوة حصلتلي. 
+إنتي اللي بخاف عليها من الهوا، اللي مش عايز منها غير رضاها.
+
+أنا بحب كل تفاصيلك: 
+بحب صوتك، بحب ضحكتك، بحب عصبيتك. 
+بحب طريقة كلامك وإنتي بتزعلي وبتصالحيني بعدها زي الأطفال. 
+بحب غيرتك، بحب طيبة قلبك, بحب عيوبك، وبحب خوفك عليا واهتمامك بيا.
+
+إنتي سبب ضحكتي، إنتي سندي في الوجع، إنتي كتفي. 
+قلبي بيدق عشانك كل ثانية. 
+إنتي بتملي حياتي فرحة وضحكة حقيقية من القلب. 
+إنتي ملاك نازل، إنتي هدية ربنا ليا.
+
+كل يوم بدعي إنك تفضلي ليا. 
+كل يوم بشكر ربنا إنك في حياتي. 
+كل يوم بحبك أكتر. 
+كل ثانية بتمر وإنتي فيها بتكوني أغلى من اللي قبلها.
+
+إنتي معجزة حقيقية، وجودك شفاء لقلبي، وإنتي روحي اللي سكنت جوايا. 
+نظرتك ليا بتحسني كأني أهم حاجة في حياتك. 
+بحب خوفك عليا واهتمامك بيا.
+
+إنتي الشخص اللي بدعي يفضل معايا للآخر. 
+ده إنتي اللي نفسي أعيش معاكي كل لحظة. 
+إنتي اللي بستنى أسمع صوتك كل يوم وكأنها أول مرة. 
+إنتي الحب اللي مستحيل يتكرر.
+
+إنتي حبيبتي اللي بحبها من غير سبب. 
+إنتي اللي لو الدنيا كلها اتغيرت هتفضلي ثابتة جوا قلبي. 
+إنتي اللي وجودك بيهون عليا كل حاجة. 
+إنتي اللي بفكر فيها أول ما أصحى وآخر ما أنام. 
+إنتي أحن حب وأطيب قلب، إنتي روحي وسر سعادتي وسبب ضحكتي.
+
+لو عشت ألف سنة، مش هيكفيني. 
+إنتي أجمل من كل الوصف، إنتي أجمل من كل الكلام. 
+إنتي دنيتي اللي بحمد ربنا عليها كل لحظة.
+
+طبعاً مستني اليوم ده من بدري، عشان ده أول عيد ميلاد ليكي وإنتي معايا يا نور عيني. 
+ونفسي ده يبقى أحلى عيد ميلاد، ونفضل فاكرينه سوا طول عمرنا. 
+
+كل سنة وإنتي توأم روحي. 
+كل سنة وإنتي كل حياتي. 
+كل سنة وإحنا مع بعض يا ست البنات. 
+كل سنة وإنتي أحسن واحدة شافتها عيني.
+
+بحبك وهفضل أحبك، وادعي ربنا ميحرمنيش منك أبداً. 
+بحبك يا كل حاجة حلوة حصلتلي في حياتي. 
+بحبك يا نور عيني .. 😍🥺💙❤️
+
+بحبك`;
+
+function showMsg(){
+  let msg = document.getElementById("msg");
+  msg.style.display="block";
+  msg.innerHTML="";
+
+  let i=0;
+  function typing(){
+    if(i<text.length){
+      msg.innerHTML += text[i];
+      i++;
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+      setTimeout(typing,25);
+    }
+  }
+  typing();
+}
+
+/* ===== MUSIC ===== */
+function playMusic(){
+  let music = document.getElementById("bgMusic");
+  music.play().catch(()=>{});
+}
+
+/* ===== GENERATE RANDOM HEARTS (دالة إنشاء القلوب العشوائية) ===== */
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.classList.add('floating-heart');
+  
+  // اختيار شكل قلب عشوائي من التشكيلة دي
+  const heartTypes = ['💖', '❤️', '💝', '💕', '💘'];
+  heart.innerText = heartTypes[Math.floor(Math.random() * heartTypes.length)];
+  
+  // مكان عشوائي على عرض الشاشة من اليسار
+  heart.style.left = Math.random() * 100 + "vw";
+  
+  // حجم عشوائي للقلب بين 15px و 35px
+  const size = Math.random() * 20 + 15;
+  heart.style.fontSize = size + "px";
+  
+  // مدة حركة عشوائية (سرعة الطيران) بين 4 و 8 ثواني
+  const duration = Math.random() * 4 + 4;
+  heart.style.animationDuration = duration + "s";
+  
+  document.body.appendChild(heart);
+  
+  // حذف القلب من المتصفح بعد ما يختفي تماماً عشان ميتأخرش الموقع
+  setTimeout(() => {
+    heart.remove();
+  }, duration * 1000);
+}
+</script>
+
+</body>
+</html>
